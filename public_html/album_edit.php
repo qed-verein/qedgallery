@@ -98,6 +98,8 @@ class AlbumEditController
 				filter_var($eventId, FILTER_VALIDATE_INT, array('options' => array('min_range' => 1))) : false;
 			if($validatedEventId === false)
 				throw new InvalidInputException("Die Veranstaltungs-ID muss eine positive ganze Zahl sein");
+			if(!array_key_exists($validatedEventId, qeddbEventList()))
+				throw new InvalidInputException("Die ausgewählte QEDDB-Veranstaltung existiert nicht");
 			$album->event_id = $validatedEventId;
 		}
 	}

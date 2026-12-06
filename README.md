@@ -12,6 +12,7 @@ Mit docker-compose:
 * `docker compose up -d` ausführen
 * DB sollte nun unter `http://localhost:8000` erreichbar sein
 
-Für die QEDDB-Veranstaltungsberechtigungen zuerst `sql/qeddb_registrations.sql`
-in der Galerie-Datenbank ausführen. Die Berechtigungsdefinition in
-`sql/user_album_permission.sql` liest die Teilnehmerdaten aus dieser View.
+Für die QEDDB-Veranstaltungsberechtigungen `sql/qeddb_registrations.sql` und
+`sql/qeddb_events.sql` in der Galerie-Datenbank ausführen. Die Event-Auswahl im
+Albumformular verwendet `qeddb_events_view`; die Berechtigungsdefinition in
+`sql/user_album_permission.sql` liest die Teilnehmerdaten aus `qeddb_registrations_view`.
