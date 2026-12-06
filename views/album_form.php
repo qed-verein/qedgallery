@@ -85,6 +85,18 @@ class AlbumFormular
 		$html .= sprintf("<p>Beschreibung des Albums:<br>" .
 			"<textarea name='description' rows='3' cols='60'>%s</textarea></p>\n",
 			htmlText($this->album->description));
+
+		$eventId = is_null($this->album->event_id) ? '' : $this->album->event_id;
+		$html .= "<p><label for='albumform_event_id'>QEDDB-Veranstaltung:</label><br>\n";
+		$html .= "<select id='albumform_event_id' name='event_id'>\n";
+		$html .= "<option value=''>Keine Veranstaltung</option>\n";
+		foreach(qeddbEventList() as $id => $title)
+		{
+			$selected = (string)$eventId === (string)$id ? "selected='selected'" : "";
+			$html .= sprintf("<option value='%d' %s>%s</option>\n",
+				$id, $selected, htmlText($title));
+		}
+		$html .= "</select></p>\n";
 	
 		$html .= sprintf("<p>Aufgenommen:<br>" .
 			"von <input type='text' name='originalfrom' value='%s' size='10'> ".
