@@ -85,6 +85,12 @@ class AlbumFormular
 		$html .= sprintf("<p>Beschreibung des Albums:<br>" .
 			"<textarea name='description' rows='3' cols='60'>%s</textarea></p>\n",
 			htmlText($this->album->description));
+
+		$eventId = is_null($this->album->event_id) ? '' : $this->album->event_id;
+		$html .= sprintf("<p><label for='albumform_event_id'>QEDDB-Veranstaltungs-ID (optional):</label><br>" .
+			"<input type='number' id='albumform_event_id' name='event_id' min='1' step='1' value='%s'><br>" .
+			"<small>Leer lassen, um die Verknüpfung zu entfernen.</small></p>\n",
+			htmlText($eventId));
 	
 		$html .= sprintf("<p>Aufgenommen:<br>" .
 			"von <input type='text' name='originalfrom' value='%s' size='10'> ".

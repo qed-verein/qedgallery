@@ -89,6 +89,17 @@ class AlbumEditController
 		$album->originalFrom = parseDateTime(paramString('originalfrom', 0));
 		$album->originalTill = parseDateTime(paramString('originaltill', 0));
 		$album->rights = paramInt('rights', 1);
+		$eventId = paramString('event_id', '');
+		if($eventId === '')
+			$album->event_id = null;
+		else
+		{
+			$validatedEventId = is_string($eventId) ?
+				filter_var($eventId, FILTER_VALIDATE_INT, array('options' => array('min_range' => 1))) : false;
+			if($validatedEventId === false)
+				throw new InvalidInputException("Die Veranstaltungs-ID muss eine positive ganze Zahl sein");
+			$album->event_id = $validatedEventId;
+		}
 	}
 
 
