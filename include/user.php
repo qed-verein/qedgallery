@@ -30,7 +30,7 @@ function cookieAuthenticate($userid, $pwhash)
 {
 	$user = DB_DataObject::factory('user');
 	$user->id = $userid;
-	$user->pwhash = $pwhash;
+	$user->password = $pwhash;
 	$res = $user->find();
 	if($res == 0) return null;
 	$user->fetch();
