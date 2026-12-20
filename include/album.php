@@ -81,6 +81,27 @@ function imageCategoryList($album)
 	return $categories;
 }
 
+function qeddbEventList()
+{
+	$album = DB_DataObject::factory('album');
+	$db =& $album->getDatabaseConnection();
+	$res = $db->query(
+		'SELECT event_id, title FROM `qedgallerysql1`.`qeddb_events_view` ORDER BY title, event_id');
+	if(DB::isError($res)) throw new Exception($res->getMessage());
+
+	$events = array();
+	while(true)
+	{
+		$event = $res->fetchRow(DB_FETCHMODE_ASSOC);
+		if(is_null($event)) break;
+		if(DB::isError($event)) throw new Exception($event->getMessage());
+		$events[$event['event_id']] = $event['title'];
+	}
+	$res->free();
+
+	return $events;
+}
+
 
 function imageSequence($image, $relation, $filter)
 {

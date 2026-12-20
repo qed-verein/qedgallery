@@ -11,3 +11,8 @@ Mit docker-compose:
 * `dataobject.docker.template.ini` nach `dataobject.ini` kopieren (Werte sollten passen)
 * `docker compose up -d` ausführen
 * DB sollte nun unter `http://localhost:8000` erreichbar sein
+
+Für die QEDDB-Veranstaltungsberechtigungen `sql/qeddb_registrations.sql` und
+`sql/qeddb_events.sql` in der Galerie-Datenbank ausführen. Die Event-Auswahl im
+Albumformular verwendet `qeddb_events_view`; die Berechtigungsdefinition in
+`sql/user_album_permission.sql` liest die Teilnehmerdaten aus `qeddb_registrations_view`.
